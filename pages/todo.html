@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de tareas</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f5f7fb;
+        }
+
+        .task-card {
+            border: none;
+            border-radius: 12px;
+            transition: transform 0.2s;
+        }
+
+        .task-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .task-icon {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 22px;
+        }
+
+        .task-completed {
+            border-left: 4px solid #198754;
+        }
+
+        .task-pending {
+            border-left: 4px solid #ffc107;
+        }
+
+        .task-title {
+            font-size: 15px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <!-- Encabezado -->
+        <div class="mb-4">
+            <h2 class="fw-bold">Gestor de tareas</h2>
+            <p class="text-muted">Administra y consulta tus actividades</p>
+        </div>
+
+        <!-- Resumen -->
+        <div class="row g-3 mb-4">
+
+            <div class="col-12 col-md-4">
+                <div class="card border-0 shadow-sm rounded-3">
+                    <div class="card-body">
+                        <p class="text-muted mb-1">Total de tareas</p>
+                        <h3 class="fw-bold mb-0">4</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="card border-0 shadow-sm rounded-3">
+                    <div class="card-body">
+                        <p class="text-muted mb-1">Completadas</p>
+                        <h3 class="fw-bold text-success mb-0">2</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="card border-0 shadow-sm rounded-3">
+                    <div class="card-body">
+                        <p class="text-muted mb-1">Pendientes</p>
+                        <h3 class="fw-bold text-warning mb-0">2</h3>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Progreso -->
+        <div class="card border-0 shadow-sm rounded-3 mb-4">
+            <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="fw-semibold">Progreso general</span>
+                    <span class="text-muted">50%</span>
+                </div>
+
+                <div class="progress" style="height: 10px;">
+                    <div class="progress-bar bg-success" style="width: 50%;">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Lista de tareas -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0">Listado de tareas</h5>
+            <span class="badge bg-primary">4 tareas</span>
+        </div>
+
+        <div class="row g-3">
+
+            <!-- Tarea 1 -->
+            <div class="col-12 col-md-6">
+                <div class="card task-card task-completed shadow-sm h-100">
+                    <div class="card-body p-4">
+
+                        <div class="d-flex align-items-start gap-3">
+
+                            <div class="task-icon bg-success bg-opacity-10">
+                                <span>✓</span>
+                            </div>
+
+                            <div class="flex-grow-1">
+
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="badge bg-success">
+                                        Completada
+                                    </span>
+                                    <small class="text-muted">ID: 1</small>
+                                </div>
+
+                                <h6 class="task-title mb-2">
+                                    Crear el proyecto JavaScript
+                                </h6>
+
+                                <small class="text-muted">
+                                    Usuario: 1
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarea 2 -->
+            <div class="col-12 col-md-6">
+                <div class="card task-card task-completed shadow-sm h-100">
+                    <div class="card-body p-4">
+
+                        <div class="d-flex align-items-start gap-3">
+
+                            <div class="task-icon bg-success bg-opacity-10">
+                                <span>✓</span>
+                            </div>
+
+                            <div class="flex-grow-1">
+
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="badge bg-success">
+                                        Completada
+                                    </span>
+                                    <small class="text-muted">ID: 2</small>
+                                </div>
+
+                                <h6 class="task-title mb-2">
+                                    Configurar JSON Server
+                                </h6>
+
+                                <small class="text-muted">
+                                    Usuario: 2
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarea 3 -->
+            <div class="col-12 col-md-6">
+                <div class="card task-card task-pending shadow-sm h-100">
+                    <div class="card-body p-4">
+
+                        <div class="d-flex align-items-start gap-3">
+
+                            <div class="task-icon bg-warning bg-opacity-10">
+                                <span>◷</span>
+                            </div>
+
+                            <div class="flex-grow-1">
+
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="badge bg-warning text-dark">
+                                        Pendiente
+                                    </span>
+                                    <small class="text-muted">ID: 3</small>
+                                </div>
+
+                                <h6 class="task-title mb-2">
+                                    Implementar el CRUD de usuarios
+                                </h6>
+
+                                <small class="text-muted">
+                                    Usuario: 3
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarea 4 -->
+            <div class="col-12 col-md-6">
+                <div class="card task-card task-pending shadow-sm h-100">
+                    <div class="card-body p-4">
+
+                        <div class="d-flex align-items-start gap-3">
+
+                            <div class="task-icon bg-warning bg-opacity-10">
+                                <span>◷</span>
+                            </div>
+
+                            <div class="flex-grow-1">
+
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="badge bg-warning text-dark">
+                                        Pendiente
+                                    </span>
+                                    <small class="text-muted">ID: 4</small>
+                                </div>
+
+                                <h6 class="task-title mb-2">
+                                    Verificar las operaciones HTTP
+                                </h6>
+
+                                <small class="text-muted">
+                                    Usuario: 4
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
